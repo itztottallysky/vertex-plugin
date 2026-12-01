@@ -1,0 +1,27 @@
+name: LifestealSMP
+version: ${project.version}
+main: com.lifestealsmp.LifestealSMP
+api-version: '1.21'
+description: LifeSteal + Strength SMP with hunts, lairs, bosses and extra structures
+authors: [LifestealSMP]
+commands:
+  lifesteal:
+    description: LifeSteal SMP main command
+    aliases: [ls]
+    usage: /<command> help
+  withdraw:
+    description: Turn hearts into a Heart item
+    usage: /<command> [amount]
+permissions:
+  lifesteal.admin:
+    description: Admin commands
+    default: op
+  lifesteal.withdraw:
+    description: Use /withdraw
+    default: true
+  lifesteal.revive:
+    description: Use /ls revive
+    default: true
+  lifesteal.bypass.cooldowns:
+    description: Ignore the end crystal / respawn anchor cooldowns
+    default: op

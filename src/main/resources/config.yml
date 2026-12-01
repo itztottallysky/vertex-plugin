@@ -1,0 +1,159 @@
+# ============================================================
+#  LifestealSMP - config
+# ============================================================
+
+# Main overworld where hunts / extra structures are placed
+world: world
+# Builds the 4 main structures, treasure hunts and lairs the first time the server starts
+auto-setup: true
+
+lifesteal:
+  start-hearts: 10
+  max-hearts: 20
+  min-hearts-withdraw: 1        # /withdraw can never take you below this
+  heart-gain-on-kill: 1
+  heart-loss-on-death: 1
+  natural-death-loses-heart: true   # dying to mobs/lava/etc also costs a heart
+  drop-heart-item-at-max: true      # killer at max hearts gets a Heart item instead
+  same-victim-cooldown-seconds: 300 # anti-boosting: same killer+victim pair only rewards once per window
+  revive-hearts: 4
+  elimination:
+    mode: BAN                       # BAN (cannot join) or SPECTATOR
+    message: "<red>You lost your final heart.</red>\n<gray>Ask a friend to revive you with a Revive Crystal."
+  recipes:
+    heart:
+      enabled: true
+      shape: ["DGD", "GSG", "DGD"]
+      ingredients: {D: DIAMOND_BLOCK, G: GOLD_BLOCK, S: NETHER_STAR}
+    revive:
+      enabled: true
+      shape: ["DID", "ITI", "DID"]
+      ingredients: {D: DIAMOND_BLOCK, I: NETHERITE_INGOT, T: TOTEM_OF_UNDYING}
+
+strength:
+  enabled: true
+  min: -1                           # lowest level (only -1)
+  max: 3                            # highest level (+3)
+  gain-on-kill: 1
+  loss-on-death: 1                  # only on PvP death unless lose-on-natural-death is true
+  lose-on-natural-death: false
+  negative-reduction-percent: 1.25  # at -1 your hit is only 1.25% weaker than a 0-strength hit
+  positive-mode: EFFECT             # EFFECT = vanilla Strength I-III | PERCENT = flat % damage per level
+  positive-percent-per-level: 10.0  # used only in PERCENT mode
+  affect-projectiles: false
+
+lair:
+  world-name: lifesteal_lairs
+  max-players: 6
+  party-radius: 8                   # players this close to the Seal get pulled in with the key holder
+  countdown-seconds: 25
+  rest-seconds: 8
+  respawn-minutes: 120              # lair cooldown after a victory
+  fail-cooldown-seconds: 60
+  refund-key-on-wipe: false
+  lose-heart-on-death: true         # dying inside a lair costs a heart like any death
+  keep-inventory-on-death: true     # gear is kept when a MOB/environment kills you in a lair (PvP deaths still drop loot)
+  rest-regen: true                  # short regeneration between waves
+  broadcast-victory: true
+  pvp: true                         # PvP allowed inside lairs
+  allow-building: true              # place/break blocks, cobwebs, water, grief the lair (arena fully resets after every run)
+  party-scaling: 0.4                # +40% mobs / +50% boss hp per extra player
+  mob-health-multiplier: 1.0
+  mob-damage-multiplier: 1.0
+  boss-health-multiplier: 1.0
+  boss-damage-multiplier: 1.0
+  exit-delay-seconds: 90            # after victory everyone is sent out
+
+hunt:
+  waypoints: 3                      # trial stops before the final gate
+  map-cooldown-hours: 12            # per player, per hunt: how often the map can be claimed again
+  shrine-open-minutes: 10
+  setup:
+    min-radius: 700                 # distance of main structures from world spawn
+    max-radius: 1800
+    step-min: 350                   # distance between hunt waypoints
+    step-max: 650
+
+extras:
+  enabled: true
+  chance-per-new-chunk: 0.004       # ~1 structure per 250 newly generated chunks
+  min-distance-between: 160
+  min-distance-from-spawn: 120
+  loot:
+    heart-chance: 0.035             # per chest, multiplied by structure tier (0.6 / 1.0 / 1.8)
+    strength-chance: 0.03
+    revive-chance: 0.006
+
+build:
+  ops-per-tick: 5000
+  ms-per-tick: 20
+
+enchants:
+  sharpness-max-level-swords: 4     # swords only; axes keep vanilla Sharpness V
+  protection-max-level: 5           # armor can reach Protection V
+  mixed-protection: true            # Protection + Fire + Blast + Projectile on the same armor piece
+
+cooldowns:                          # per player, saved across restarts
+  end-crystal-minutes: 21
+  respawn-anchor-minutes: 21
+
+explosives:
+  end-crystal-damage-buff-percent: 46
+  respawn-anchor-damage-buff-percent: 46
+
+tnt-minecart:
+  damage-buff-percent: 26           # a single cart on a rail
+  stack-step-down-percent: 4        # each extra cart on the same rail block: no buff, damage goes down 4% per cart...
+  stack-floor-percent: 71           # ...until total power reaches 71%...
+  stack-rise-per-cart-percent: 2    # ...then it goes UP 2% for every further cart
+  infuse-threshold: 45              # MORE than this many carts on one rail block start infusing
+  infuse-min-minutes: 7             # then the stack auto-explodes after a random time in this range
+  infuse-max-minutes: 27
+
+potions:
+  essence-mode: true                # brewing a final potion gives an Essence item instead (crafting recipe: coming later)
+  strength-max-level: 1             # Strength II is not allowed (glowstone upgrade is capped to Strength I)
+  invisibility-extended-minutes: 16 # extended (redstone) Invisibility lasts this long
+  turtle-master:
+    max-seconds: 8                  # Turtle Master (Slowness + Resistance) never lasts longer than this
+    resistance-bonus-percent: 25    # damage reduction from Resistance is multiplied by 1.25 (capped at 95%)
+
+lair-weapons:                      # which weapon each lair drops. Any weapon can go with any lair (or run /ls shuffle)
+  ember: emberfang
+  void: voidstalker
+  tide: aegis
+  bastion: gem
+
+weapons:
+  emberfang:
+    name: "<gradient:#ff4500:#ffd000><bold>Emberfang</bold></gradient>"
+    lore: ["<gray>Attack / Rush", "<gold>Bloodlust <gray>(passive)", "<gray>Mob kill: Regeneration II + Speed II", "<gray>Player kill: +1 Strength and +1 Speed (stacks)", "<gold>Blaze Dash <gray>(ability)", "<gray>10-block fire dash"]
+    damage-multiplier: 1.0
+    enchants: {sharpness: 4, sweeping_edge: 3, fire_aspect: 2, looting: 3}
+  voidstalker:
+    name: "<gradient:#7b2ff7:#f107a3><bold>Voidstalker</bold></gradient>"
+    lore: ["<gray>Stealth / Assassin", "<gold>Phase Shift <gray>(ability)", "<gray>Invisible + Speed +2 for 90s", "<gold>Void Lunge <gray>(ability)", "<gray>3 lunges in 3 seconds"]
+    damage-multiplier: 1.0
+    enchants: {sharpness: 4, sweeping_edge: 3, looting: 3}
+  aegis:
+    name: "<gradient:#00c6ff:#0072ff><bold>Aegis of the Deep</bold></gradient>"
+    lore: ["<gray>Defense / Tank", "<gold>Tidal Guard <gray>(passive)", "<gray>Block 5 attacks in 15s: Resistance III", "<gold>Riptide Slam <gray>(ability)", "<gray>15x15 slam, stun, nausea and slowness"]
+    damage-multiplier: 1.0
+    enchants: {}
+  gem:
+    name: "<gradient:#4dffb8:#00b3ff><bold>Vertex Gem</bold></gradient>"
+    lore: ["<gray>The fourth weapon", "<dark_gray>Abilities coming soon"]
+    damage-multiplier: 1.0
+    enchants: {}
+
+abilities:                          # every number here can be tuned without recompiling
+  emberfang:
+    mob-kill: {regen-level: 2, speed-level: 2, seconds: 45, cooldown-seconds: 260}
+    player-kill: {strength-bonus: 1, speed-bonus: 1, seconds: 120}
+    blaze-dash: {distance: 10, damage-hearts: 3, slowness-seconds: 3, cooldown-seconds: 70, trail-seconds: 5, fire-resistance-removed-seconds: 10}
+  voidstalker:
+    phase-shift: {seconds: 90, speed-bonus: 2, cooldown-seconds: 129}
+    void-lunge: {lunges: 3, window-seconds: 3, cooldown-seconds: 45, distance: 7.0}
+  aegis:
+    tidal-guard: {blocks: 5, window-seconds: 15, resistance-level: 3, resistance-seconds: 2}
+    riptide-slam: {size: 15, height: 4, damage-hearts: 3, stun-seconds: 2, nausea-seconds: 5, slowness-seconds: 12, cooldown-seconds: 120}
